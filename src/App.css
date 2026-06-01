@@ -795,6 +795,44 @@ img {
   padding: 9px 12px;
 }
 
+.image-upload-row input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary-light);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.image-upload-row input[type="file"]::-webkit-file-upload-button {
+  margin-right: 10px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary-light);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.image-upload-row input[type="file"]:not(:disabled):hover::file-selector-button,
+.image-upload-row input[type="file"]:not(:disabled):hover::-webkit-file-upload-button {
+  background: rgba(99, 102, 241, 0.15);
+  transform: translateY(-1px);
+}
+
+.image-upload-row input[type="file"]:disabled::file-selector-button,
+.image-upload-row input[type="file"]:disabled::-webkit-file-upload-button {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .helper-text {
   color: var(--text-secondary);
   font-size: 0.85rem;
