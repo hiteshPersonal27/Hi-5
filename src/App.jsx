@@ -19,7 +19,6 @@ function PublicLayout({ children }) {
                     <li><NavLink to="/services">Services</NavLink></li>
                     <li><NavLink to="/laptops">Laptops</NavLink></li>
                     <li><NavLink to="/contact">Contact</NavLink></li>
-                    <li><NavLink to="/admin/login">Admin</NavLink></li>
                 </ul>
                 <button className="mobile-menu-btn" aria-label="Toggle menu">
                     ☰

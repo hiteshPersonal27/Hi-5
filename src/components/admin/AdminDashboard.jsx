@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { isSupabaseConfigured, supabase } from '../../utils/supabaseClient';
 
 const STORAGE_BUCKET = 'laptop-images';
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
 
 const emptyForm = {
     name: '',
@@ -14,7 +16,7 @@ const emptyForm = {
 };
 
 function getUserRole(session) {
-    return session?.user?.app_metadata?.role || session?.user?.user_metadata?.role || null;
+    return session?.user?.app_metadata?.role || null;
 }
 
 function extractGoogleDriveFileId(rawUrl) {
@@ -151,8 +153,13 @@ function AdminDashboard() {
             return;
         }
 
-        if (!file.type.startsWith('image/')) {
-            setError('Please select an image file.');
+        if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+            setError('Please upload a JPG, PNG, or WebP image.');
+            return;
+        }
+
+        if (file.size > MAX_IMAGE_SIZE_BYTES) {
+            setError('Image size must be 5 MB or less.');
             return;
         }
 
@@ -360,12 +367,12 @@ function AdminDashboard() {
                         <div className="image-upload-row">
                             <input
                                 type="file"
-                                accept="image/*"
+                                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                                 onChange={handleImageUpload}
                                 disabled={loading || uploadingImage}
                             />
                             <span className="helper-text">
-                                {uploadingImage ? 'Uploading image...' : 'Upload from this device'}
+                                {uploadingImage ? 'Uploading image...' : 'Upload JPG, PNG, or WebP (max 5 MB)'}
                             </span>
                         </div>
                         <div className="image-drive-row">

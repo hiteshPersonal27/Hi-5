@@ -9,6 +9,7 @@ import { isSupabaseConfigured, supabase } from '../utils/supabaseClient';
  * Handles empty state gracefully
  */
 function Laptops() {
+    const isDevelopment = import.meta.env.DEV;
     const [laptops, setLaptops] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -20,8 +21,13 @@ function Laptops() {
         const fetchLaptops = async () => {
             if (!isSupabaseConfigured || !supabase) {
                 if (isMounted) {
-                    setNotice('Supabase is not configured yet. Showing local laptop data.');
-                    setLaptops(laptopsData);
+                    if (isDevelopment) {
+                        setNotice('Supabase is not configured yet. Showing local laptop data.');
+                        setLaptops(laptopsData);
+                    } else {
+                        setNotice('Inventory is temporarily unavailable. Please contact us on WhatsApp for the latest stock.');
+                        setLaptops([]);
+                    }
                     setLoading(false);
                 }
                 return;
@@ -44,10 +50,18 @@ function Laptops() {
                     setNotice(null);
                 }
             } catch (fetchError) {
+                console.error('Error fetching laptops:', fetchError);
+
                 if (isMounted) {
-                    setError(fetchError.message || 'Failed to fetch laptops');
-                    setNotice('Showing local backup data because live inventory is unavailable.');
-                    setLaptops(laptopsData);
+                    if (isDevelopment) {
+                        setError(fetchError.message || 'Failed to fetch laptops');
+                        setNotice('Showing local backup data because live inventory is unavailable.');
+                        setLaptops(laptopsData);
+                    } else {
+                        setError(null);
+                        setNotice('Inventory is temporarily unavailable. Please contact us on WhatsApp for the latest stock.');
+                        setLaptops([]);
+                    }
                 }
             } finally {
                 if (isMounted) {

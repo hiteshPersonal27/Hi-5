@@ -30,7 +30,7 @@ function AdminLogin() {
                 throw loginError;
             }
 
-            const role = data?.session?.user?.app_metadata?.role || data?.session?.user?.user_metadata?.role;
+            const role = data?.session?.user?.app_metadata?.role;
             if (role !== 'admin') {
                 await supabase.auth.signOut();
                 throw new Error('Only admins can access this area.');

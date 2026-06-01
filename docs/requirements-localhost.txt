@@ -6,7 +6,8 @@ npm >= 9.0.0
 
 # Accounts / Services
 Supabase account with one project
-GitHub account (for Pages deployment pipeline)
+Vercel account (for production hosting)
+GitHub account (repository integration)
 
 # Supabase prerequisites
 Environment variables:
@@ -18,13 +19,13 @@ Database:
 - RLS policies and grants enabled
 
 Authentication:
-- at least one admin user with metadata {"role":"admin"}
+- at least one admin user with app metadata {"role":"admin"}
 
 Storage:
 - bucket laptop-images
-- authenticated upload/update/delete policies
+- admin-only upload/update/delete policies
 
 # Local commands
 1) npm install
 2) npm run dev
-3) open http://localhost:5173/Hi-5/
+3) open http://localhost:5173/

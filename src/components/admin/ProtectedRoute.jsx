@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { isSupabaseConfigured, supabase } from '../../utils/supabaseClient';
 
 function getUserRole(session) {
-    return session?.user?.app_metadata?.role || session?.user?.user_metadata?.role || null;
+    return session?.user?.app_metadata?.role || null;
 }
 
 function ProtectedRoute({ children }) {
