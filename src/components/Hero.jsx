@@ -35,12 +35,12 @@ function Hero() {
                     <span className="stat-label">Happy Customers</span>
                 </div>
                 <div className="stat">
-                    <span className="stat-number">5+</span>
+                    <span className="stat-number">25+</span>
                     <span className="stat-label">Years Experience</span>
                 </div>
                 <div className="stat">
-                    <span className="stat-number">24hr</span>
-                    <span className="stat-label">Quick Service</span>
+                    <span className="stat-number">10000+</span>
+                    <span className="stat-label">Orders</span>
                 </div>
             </div>
         </section>

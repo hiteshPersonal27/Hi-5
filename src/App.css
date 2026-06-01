@@ -116,11 +116,19 @@ img {
 .nav-links a {
   color: var(--text-secondary);
   font-weight: 500;
-  transition: color var(--transition-fast);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background var(--transition-fast);
 }
 
 .nav-links a:hover {
   color: var(--text-primary);
+  background: rgba(99, 102, 241, 0.16);
+}
+
+.nav-links a.active {
+  color: var(--text-secondary);
+  background: transparent;
 }
 
 .mobile-menu-btn {
@@ -169,6 +177,20 @@ img {
 
 .btn-primary:hover {
   transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Hero CTA should highlight only on hover */
+.hero .btn-primary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--primary);
+  box-shadow: none;
+}
+
+.hero .btn-primary:hover {
+  background: var(--gradient-primary);
+  color: white;
   box-shadow: var(--shadow-glow);
 }
 
@@ -385,7 +407,8 @@ img {
 
 .laptops-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 420px));
+  justify-content: center;
   gap: 28px;
 }
 
@@ -395,6 +418,7 @@ img {
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.05);
   transition: all var(--transition-normal);
+  width: 100%;
 }
 
 .laptop-card:hover {
@@ -405,19 +429,25 @@ img {
 .laptop-image-container {
   position: relative;
   width: 100%;
-  height: 200px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  background: radial-gradient(circle at top, rgba(99, 102, 241, 0.14), rgba(15, 23, 42, 0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .laptop-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
+  padding: 10px;
   transition: transform var(--transition-normal);
 }
 
 .laptop-card:hover .laptop-image {
-  transform: scale(1.05);
+  transform: scale(1.02);
 }
 
 .condition-badge {
@@ -621,6 +651,193 @@ img {
 }
 
 /* ============================================
+   STATUS & ADMIN
+   ============================================ */
+.status-message {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: var(--text-primary);
+}
+
+.status-error {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+.status-notice {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.auth-page {
+  min-height: 100vh;
+  padding: 40px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.auth-card h1 {
+  margin-bottom: 8px;
+}
+
+.auth-card p {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form input,
+.auth-form textarea,
+.admin-form input,
+.admin-form textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--text-primary);
+  padding: 12px 14px;
+  font-size: 0.95rem;
+}
+
+.auth-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--primary-light);
+}
+
+.admin-dashboard {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 110px 20px 60px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.admin-panel {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-panel h2 {
+  margin-bottom: 16px;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.admin-form textarea,
+.admin-form .admin-actions {
+  grid-column: 1 / -1;
+}
+
+.image-tools {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+}
+
+.image-upload-row,
+.image-drive-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.image-upload-row input[type="file"] {
+  flex: 1;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.5);
+  color: var(--text-secondary);
+  padding: 9px 12px;
+}
+
+.helper-text {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.image-drive-row input {
+  flex: 1;
+}
+
+.image-preview-wrap {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.45);
+  padding: 8px;
+}
+
+.image-preview {
+  max-height: 180px;
+  width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.admin-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.admin-table th {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ============================================
    WHATSAPP FLOATING BUTTON
    ============================================ */
 .whatsapp-float {
@@ -690,6 +907,24 @@ img {
   
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .admin-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-actions {
+    flex-direction: column;
+  }
+
+  .image-upload-row,
+  .image-drive-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .row-actions {
+    flex-direction: column;
   }
 }
 

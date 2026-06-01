@@ -1,0 +1,30 @@
+# Hi-5 Localhost Setup Requirements
+
+# Runtime
+Node.js >= 18.0.0
+npm >= 9.0.0
+
+# Accounts / Services
+Supabase account with one project
+GitHub account (for Pages deployment pipeline)
+
+# Supabase prerequisites
+Environment variables:
+- VITE_SUPABASE_URL
+- VITE_SUPABASE_ANON_KEY
+
+Database:
+- public.laptops table
+- RLS policies and grants enabled
+
+Authentication:
+- at least one admin user with metadata {"role":"admin"}
+
+Storage:
+- bucket laptop-images
+- authenticated upload/update/delete policies
+
+# Local commands
+1) npm install
+2) npm run dev
+3) open http://localhost:5173/Hi-5/

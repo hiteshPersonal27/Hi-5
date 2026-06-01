@@ -1,0 +1,12 @@
+node_modules/
+# Keep dist tracked intentionally for deployment/history snapshots.
+
+.env
+.env.local
+.env.*.local
+
+.DS_Store
+.codex/
+.agents/
+
+docs/
