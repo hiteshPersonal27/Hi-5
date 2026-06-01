@@ -705,6 +705,19 @@ img {
   gap: 12px;
 }
 
+.auth-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.auth-checkbox input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+}
+
 .auth-form input,
 .auth-form textarea,
 .admin-form input,

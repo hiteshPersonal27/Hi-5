@@ -5,6 +5,7 @@ import { isSupabaseConfigured, supabase } from '../../utils/supabaseClient';
 function AdminLogin() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
@@ -58,12 +59,20 @@ function AdminLogin() {
                         required
                     />
                     <input
-                        type="password"
+                        type={showPassword ? 'text' : 'password'}
                         value={password}
                         onChange={(event) => setPassword(event.target.value)}
                         placeholder="Password"
                         required
                     />
+                    <label className="auth-checkbox">
+                        <input
+                            type="checkbox"
+                            checked={showPassword}
+                            onChange={(event) => setShowPassword(event.target.checked)}
+                        />
+                        <span>Show password</span>
+                    </label>
                     {error && <p className="status-message status-error">{error}</p>}
                     <button type="submit" className="btn btn-primary" disabled={loading}>
                         {loading ? 'Logging in...' : 'Login'}
