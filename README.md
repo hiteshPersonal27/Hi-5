@@ -26,7 +26,7 @@ Prerequisites are listed in [docs/requirements-localhost.txt](docs/requirements-
 ```bash
 npm install
 ```
-2. Create `.env` from `.env.example`:
+2. Create a `.env` file in the project root:
 ```env
 VITE_SUPABASE_URL=https://your-project-id.supabase.co
 VITE_SUPABASE_ANON_KEY=your-supabase-publishable-key
@@ -118,6 +118,8 @@ docs/
   implementation-plan.md
   requirements-localhost.txt
   supabase-production-hardening.sql
+public/
+  favicon.svg
 vercel.json
 ```
 
