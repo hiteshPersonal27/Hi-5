@@ -15,7 +15,7 @@
 const config = {
     // ========== WHATSAPP NUMBER ==========
     // Change this to your WhatsApp business number (with country code, no + or spaces)
-    whatsappNumber: "9003196001",
+    whatsappNumber: "919003196001",
 
     // ========== SHOP DETAILS ==========
     shopName: "Hi-5 Solutions",
